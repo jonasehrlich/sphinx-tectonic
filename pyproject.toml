@@ -3,14 +3,21 @@ name = "sphinx-tectonic"
 version = "0.1.0"
 description = "Tectonic builder for sphinx"
 readme = "README.md"
-authors = [
-    { name = "Jonas Ehrlich", email = "jonas.ehrlich@gmail.com" }
-]
-requires-python = ">=3.13"
-dependencies = [
-    "sphinx>=9.1.0",
-]
+authors = [{ name = "Jonas Ehrlich", email = "jonas.ehrlich@gmail.com" }]
+requires-python = ">=3.12"
+dependencies = ["sphinx>=6"]
 
 [build-system]
 requires = ["uv_build>=0.11.28,<0.12.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["ruff>=0.16.0", "ty>=0.0.64"]
+
+
+[tool.ruff]
+line-length = 100
+
+
+[project.entry-points.'sphinx.builders']
+tectonic = "sphinx_tectonic"
